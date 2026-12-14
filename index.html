@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mihails Kasperovics — Five Portfolio Editions</title>
+  <style>
+    :root {
+      --bg: #0c0d14;
+      --surface: #141724;
+      --surface-2: #1c2133;
+      --ink: #f4f6fb;
+      --muted: #9aa4bc;
+      --line: #283047;
+      --accent: #8b7cff;
+      --accent-2: #ff9a59;
+      --cyan: #36e6ff;
+      --gold: #dfbc7d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(139, 124, 255, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(54, 230, 255, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(255, 154, 89, 0.1), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+
+    .wrap {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Top bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(12, 13, 20, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0c0d14;
+      font-weight: 900;
+    }
+
+    .quick-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: transform 0.2s, border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .quick-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 46px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(139, 124, 255, 0.14);
+      border: 1px solid rgba(139, 124, 255, 0.35);
+      color: #c5bdff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+      line-height: 1.03;
+      letter-spacing: -0.055em;
+      margin: 20px 0 18px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #6b5ce7);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Interactive deck stack preview on right */
+    .stack-stage {
+      position: relative;
+      height: 310px;
+      display: grid;
+      place-items: center;
+    }
+
+    .deck-card {
+      position: absolute;
+      width: min(320px, 85%);
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
+    }
+
+    .deck-card.d1 { transform: rotate(-7deg) translate(-18px, 10px); background: #211b2c; border-color: #c6a5ff; }
+    .deck-card.d2 { transform: rotate(5deg) translate(18px, -8px); background: #0c1622; border-color: #36e6ff; }
+    .deck-card.d3 { transform: rotate(-2deg) translate(0, 2px); background: #192437; border-color: #91afff; }
+
+    .deck-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+
+    .deck-card h2 {
+      font-size: 1.35rem;
+      margin: 8px 0 6px;
+      letter-spacing: -0.03em;
+    }
+
+    .deck-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .deck-controls {
+      position: absolute;
+      bottom: 0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .deck-dot {
+      width: 28px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: width 0.25s, background 0.25s;
+    }
+
+    .deck-dot.active {
+      width: 44px;
+      background: var(--accent);
+    }
+
+    /* Filter bar */
+    .catalog {
+      padding: 24px 0 80px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .count-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Grid of 5 portfolio editions */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .portal-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Mini theme previews */
+    .preview-banner {
+      height: 150px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .theme-1 {
+      background: radial-gradient(circle at 85% 15%, #39234e, #14111b 70%);
+      color: #f7f0e9;
+    }
+    .theme-1 .chip { background: #c6a5ff; color: #14111b; }
+    .theme-1 .accent-dot { color: #ff9a59; }
+
+    .theme-2 {
+      background:
+        linear-gradient(#17334644 1px, transparent 1px),
+        linear-gradient(90deg, #17334644 1px, transparent 1px),
+        radial-gradient(circle at 85% 10%, #103044, #060b12 75%);
+      background-size: 20px 20px, 20px 20px, auto;
+      color: #e6f4ff;
+    }
+    .theme-2 .chip { background: #36e6ff; color: #06131f; }
+    .theme-2 .accent-dot { color: #75f5ad; font-family: monospace; }
+
+    .theme-3 {
+      background: linear-gradient(135deg, #f5f7fb, #dce8fc);
+      color: #17243a;
+    }
+    .theme-3 .chip { background: #315fd5; color: #fff; }
+    .theme-3 .accent-dot { color: #315fd5; }
+
+    .theme-4 {
+      background: linear-gradient(135deg, #f7f4ed, #e8dfd0);
+      color: #252a30;
+      font-family: Georgia, serif;
+    }
+    .theme-4 .chip { background: #806337; color: #fffdf8; font-family: system-ui, sans-serif; }
+    .theme-4 .accent-dot { color: #806337; }
+
+    .theme-5 {
+      background: linear-gradient(135deg, #eef1f7, #e4e8f0);
+      color: #172033;
+    }
+    .theme-5 .chip { background: #5b65e8; color: #fff; }
+    .theme-5 .accent-dot { color: #5b65e8; }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .preview-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+    }
+
+    .portal-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .portal-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .portal-body p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .highlights span {
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+
+    .open-btn:hover { opacity: 0.92; }
+
+    .preview-btn {
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .preview-btn:hover { border-color: var(--accent); }
+
+    /* Modal live preview */
+    dialog {
+      margin: auto;
+      width: min(1040px, 94vw);
+      height: min(82vh, 760px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+    }
+
+    dialog::backdrop {
+      background: rgba(4, 6, 12, 0.8);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .modal-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .modal-link {
+      padding: 7px 13px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    iframe {
+      width: 100%;
+      height: calc(100% - 59px);
+      border: 0;
+      background: #fff;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { grid-template-columns: 1fr; padding-top: 52px; }
+      .stack-stage { height: 240px; }
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap" aria-label="Portfolio versions">
+      <a class="brand" href="#top">
+        <span class="brand-mark">MK</span>
+        <span>Portfolio Hub</span>
+      </a>
+      <div class="quick-switch">
+        <a class="quick-pill" href="index1.html">01 Editorial</a>
+        <a class="quick-pill" href="index2.html">02 Cyber</a>
+        <a class="quick-pill" href="index3.html">03 Clean</a>
+        <a class="quick-pill" href="index4.html">04 Classic</a>
+        <a class="quick-pill" href="index5.html">05 Modern</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div>
+        <span class="kicker">5 Portfolio Pages · One Hub</span>
+        <h1>Choose a portfolio<br /><span>experience</span>.</h1>
+        <p>
+          Mihails Kasperovics’s personal work presented across five distinct visual directions—from bold editorial and cyber-terminal layouts to clean, classic, and modern developer designs.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#editions">Browse all 5 pages ↓</a>
+          <a class="btn" href="https://github.com/mihailskasperovics" target="_blank" rel="noopener">GitHub Profile ↗</a>
+        </div>
+      </div>
+
+      <div class="stack-stage" aria-label="Featured edition preview stack">
+        <div class="deck-card d1" id="stackCard1">
+          <div class="deck-badge">Exhibition 02 · index1.html</div>
+          <h2>Creative Digital Identity</h2>
+          <p>Warm dark violet &amp; orange editorial layout with rotated framing and lightbox illustrations.</p>
+        </div>
+        <div class="deck-card d2" id="stackCard2">
+          <div class="deck-badge">Portfolio 03 · index2.html</div>
+          <h2>Future Tech Professional</h2>
+          <p>Cyan &amp; neon-green grid aesthetic featuring a live clock and interactive command terminal.</p>
+        </div>
+        <div class="deck-card d3" id="stackCard3">
+          <div class="deck-badge">Developer · index5.html</div>
+          <h2>Modern Developer Showcase</h2>
+          <p>Soft indigo surface cards, animated skill tracks, and category project filtering.</p>
+        </div>
+        <div class="deck-controls" role="group" aria-label="Cycle highlighted cards">
+          <button class="deck-dot active" data-cycle="0" aria-label="Highlight edition 1"></button>
+          <button class="deck-dot" data-cycle="1" aria-label="Highlight edition 2"></button>
+          <button class="deck-dot" data-cycle="2" aria-label="Highlight edition 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog wrap" id="editions">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter portfolio styles">
+          <button class="filter-btn active" data-filter="all">All 5 Pages</button>
+          <button class="filter-btn" data-filter="dark">Dark &amp; Bold</button>
+          <button class="filter-btn" data-filter="light">Light &amp; Editorial</button>
+          <button class="filter-btn" data-filter="interactive">Interactive</button>
+        </div>
+        <span class="count-note" id="visibleCount">Showing 5 of 5 portfolio pages</span>
+      </div>
+
+      <div class="grid">
+        <!-- 1: index1.html -->
+        <article class="portal-card" data-tags="dark interactive" data-file="index1.html" data-title="01 · Creative Digital Identity (index1.html)">
+          <div class="preview-banner theme-1">
+            <div class="preview-top">
+              <span class="accent-dot">MK✳</span>
+              <span class="chip">EXHIBITION 02</span>
+            </div>
+            <div class="preview-title">Creative<br />Identity</div>
+          </div>
+          <div class="portal-body">
+            <h3>Creative Digital Identity</h3>
+            <p>Expressive dark-mode showcase with tilted portrait framing, angled interest blocks, project filters, and SVG lightbox viewer.</p>
+            <div class="highlights">
+              <span>index1.html</span>
+              <span>SVG Lightbox</span>
+              <span>Project Filter</span>
+            </div>
+            <div class="card-actions">
+              <a class="open-btn" href="index1.html">Open Page ↗</a>
+              <button class="preview-btn" type="button">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2: index2.html -->
+        <article class="portal-card" data-tags="dark interactive" data-file="index2.html" data-title="02 · Future Tech Professional (index2.html)">
+          <div class="preview-banner theme-2">
+            <div class="preview-top">
+              <span class="accent-dot">MK://SYS</span>
+              <span class="chip">PORTFOLIO 03</span>
+            </div>
+            <div class="preview-title">Future Tech<br />Terminal</div>
+          </div>
+          <div class="portal-body">
+            <h3>Future Tech Professional</h3>
+            <p>Grid-backed cyber styling with a real-time clock, scroll-spy navigation, and an interactive command line (<code>help</code>, <code>projects</code>, <code>skills</code>).</p>
+            <div class="highlights">
+              <span>index2.html</span>
+              <span>CLI Terminal</span>
+              <span>Live Clock</span>
+            </div>
+            <div class="card-actions">
+              <a class="open-btn" href="index2.html">Open Page ↗</a>
+              <button class="preview-btn" type="button">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3: index3.html -->
+        <article class="portal-card" data-tags="light interactive" data-file="index3.html" data-title="03 · Clean Portfolio (index3.html)">
+          <div class="preview-banner theme-3">
+            <div class="preview-top">
+              <span class="accent-dot">MK.</span>
+              <span class="chip">IB DP1</span>
+            </div>
+            <div class="preview-title">Clean &amp;<br />Focused</div>
+          </div>
+          <div class="portal-body">
+            <h3>Clean Portfolio</h3>
+            <p>Streamlined layout with light/dark theme switching saved to local storage, skill progress bars, and project filtering.</p>
+            <div class="highlights">
+              <span>index3.html</span>
+              <span>Theme Toggle</span>
+              <span>Compact Layout</span>
+            </div>
+            <div class="card-actions">
+              <a class="open-btn" href="index3.html">Open Page ↗</a>
+              <button class="preview-btn" type="button">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4: index4.html -->
+        <article class="portal-card" data-tags="light interactive" data-file="index4.html" data-title="04 · Personal Brand (index4.html)">
+          <div class="preview-banner theme-4">
+            <div class="preview-top">
+              <span class="accent-dot">MK.</span>
+              <span class="chip">BRAND / 05</span>
+            </div>
+            <div class="preview-title">Editorial<br />Serif</div>
+          </div>
+          <div class="portal-body">
+            <h3>Personal Brand</h3>
+            <p>Warm parchment and gold-accented serif typography with responsive mobile menu, dark mode, and full-screen SVG inspection.</p>
+            <div class="highlights">
+              <span>index4.html</span>
+              <span>Georgia Serif</span>
+              <span>Lightbox Modal</span>
+            </div>
+            <div class="card-actions">
+              <a class="open-btn" href="index4.html">Open Page ↗</a>
+              <button class="preview-btn" type="button">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5: index5.html -->
+        <article class="portal-card" data-tags="light interactive" data-file="index5.html" data-title="05 · Developer Portfolio (index5.html)">
+          <div class="preview-banner theme-5">
+            <div class="preview-top">
+              <span class="accent-dot">MK.</span>
+              <span class="chip">DEVELOPER</span>
+            </div>
+            <div class="preview-title">Modern<br />Showcase</div>
+          </div>
+          <div class="portal-body">
+            <h3>Developer Portfolio</h3>
+            <p>Frosted glass header, stat highlights, timeline cards, snapshot gallery tiles, and smooth scroll-reveal skill bars.</p>
+            <div class="highlights">
+              <span>index5.html</span>
+              <span>Glass Nav</span>
+              <span>Timeline &amp; Stats</span>
+            </div>
+            <div class="card-actions">
+              <a class="open-btn" href="index5.html">Open Page ↗</a>
+              <button class="preview-btn" type="button">Preview</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="yr"></span> Mihails Kasperovics · Multi-Portfolio Launcher</span>
+      <span><a href="mailto:Mihails.kasperovics@gmail.com">Mihails.kasperovics@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <dialog id="previewDialog" aria-label="Live portfolio preview">
+    <div class="modal-head">
+      <span class="modal-title" id="modalTitle">Preview</span>
+      <div class="modal-actions">
+        <a class="modal-link" id="modalOpenLink" href="index1.html">Open full page ↗</a>
+        <button class="close-btn" id="closeModal" type="button">Close ✕</button>
+      </div>
+    </div>
+    <iframe id="previewFrame" title="Portfolio preview frame"></iframe>
+  </dialog>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Filter buttons
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.portal-card');
+    const countNote = document.getElementById('visibleCount');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        let shown = 0;
+        cards.forEach(card => {
+          const match = filter === 'all' || card.dataset.tags.includes(filter);
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        countNote.textContent = `Showing ${shown} of ${cards.length} portfolio pages`;
+      });
+    });
+
+    // Stack switcher in hero
+    const dots = document.querySelectorAll('.deck-dot');
+    const stackCards = [
+      document.getElementById('stackCard1'),
+      document.getElementById('stackCard2'),
+      document.getElementById('stackCard3')
+    ];
+    const layouts = [
+      ['rotate(0deg) translate(0, 0)', 'rotate(6deg) translate(22px, -8px)', 'rotate(-6deg) translate(-18px, 12px)'],
+      ['rotate(-6deg) translate(-18px, 12px)', 'rotate(0deg) translate(0, 0)', 'rotate(6deg) translate(22px, -8px)'],
+      ['rotate(6deg) translate(22px, -8px)', 'rotate(-6deg) translate(-18px, 12px)', 'rotate(0deg) translate(0, 0)']
+    ];
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        dots.forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        const idx = Number(dot.dataset.cycle);
+        stackCards.forEach((el, i) => {
+          el.style.transform = layouts[idx][i];
+          el.style.zIndex = idx === i ? '3' : String(i + 1);
+        });
+      });
+    });
+
+    // Modal live preview
+    const dialog = document.getElementById('previewDialog');
+    const frame = document.getElementById('previewFrame');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalOpenLink = document.getElementById('modalOpenLink');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.preview-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.portal-card');
+        const file = card.dataset.file;
+        modalTitle.textContent = card.dataset.title;
+        modalOpenLink.href = file;
+        frame.src = file;
+        dialog.showModal();
+      });
+    });
+
+    closeModal.addEventListener('click', () => {
+      dialog.close();
+      frame.src = '';
+    });
+
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) {
+        dialog.close();
+        frame.src = '';
+      }
+    });
+  </script>
+</body>
+</html>
